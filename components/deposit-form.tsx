@@ -7,7 +7,7 @@ type Channel = { channel_name: string; provider: string; till_id: string; instru
 
 export function DepositForm({ plans, channels }: { plans: Plan[]; channels: Channel[] }) {
   const [planId, setPlanId] = useState(String(plans[0]?.id ?? ""));
-  const [method, setMethod] = useState("jazzcash");
+  const method = "jazzcash";
   const [reference, setReference] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -41,11 +41,7 @@ export function DepositForm({ plans, channels }: { plans: Plan[]; channels: Chan
       </select>
     </label>
     <label>Payment method
-      <select value={method} onChange={event => setMethod(event.target.value)}>
-        <option value="jazzcash">JazzCash</option>
-        <option value="easypaisa">Easypaisa</option>
-        <option value="bank">Bank transfer</option>
-      </select>
+      <input value="JazzCash Business" readOnly aria-readonly="true" />
     </label>
     <label>Transaction reference / ID
       <input required minLength={6} maxLength={100} value={reference} onChange={event => setReference(event.target.value)} placeholder="Enter the reference from your receipt" />
