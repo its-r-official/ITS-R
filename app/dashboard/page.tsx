@@ -24,7 +24,7 @@ type PaymentChannel = {
   provider: string;
   till_id: string;
   instructions: string;
-  qr_asset_name?: string;
+  qr_asset_name: string;
 };
 type Activity = { type: string; amount: number | string; status: string; date: string };
 
