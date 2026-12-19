@@ -46,3 +46,17 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(33,72,130,.35),transpar
 .dashboard:not(.lux-admin-dashboard)>.dash-grid>.dash-card{border-radius:3px 20px 3px 20px;background:linear-gradient(145deg,#122b4d,#09162d)}
 .dashboard:not(.lux-admin-dashboard)>.dash-card{border-radius:3px 20px 3px 20px;background:linear-gradient(145deg,#102747,#08162d);border-color:#f3c65e2b}
 @media(max-width:520px){.dashboard:not(.lux-admin-dashboard)>.dash-head{padding:22px 18px}.dashboard:not(.lux-admin-dashboard)>.stats-grid{grid-template-columns:1fr;border-radius:13px;overflow:hidden}.dashboard:not(.lux-admin-dashboard)>.stats-grid>.stat-card{border-right:0;border-bottom:1px solid #f3c65e2a;min-height:105px}.dashboard:not(.lux-admin-dashboard)>.stats-grid>.stat-card:last-child{border-bottom:0}}
+
+/* Member dashboard legacy markup receives the new editorial layout */
+.dashboard:not(.lux-admin-dashboard)>.dash-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px;background:linear-gradient(110deg,#17365f,#0a1933 68%,#09142a);border:1px solid #f3c65e55;border-radius:3px 28px 3px 28px;position:relative;overflow:hidden}
+.dashboard:not(.lux-admin-dashboard)>.dash-head:after{content:"EB";position:absolute;right:28px;top:-38px;font:800 150px Manrope;color:#f3c65e0b;pointer-events:none}
+.dashboard:not(.lux-admin-dashboard)>.stats-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;border:1px solid #f3c65e38;background:#09172e;margin:20px 0}
+.dashboard:not(.lux-admin-dashboard)>.stats-grid>.stat-card{border:0;border-right:1px solid #f3c65e2a;border-radius:0;background:transparent;min-height:132px}
+.dashboard:not(.lux-admin-dashboard)>.stats-grid>.stat-card:last-child{border-right:0}
+.dashboard:not(.lux-admin-dashboard)>.dash-grid{gap:16px;margin:20px 0}
+.dashboard:not(.lux-admin-dashboard)>.dash-grid>.dash-card,.dashboard:not(.lux-admin-dashboard)>section.dash-card{border-radius:3px 20px 3px 20px;background:linear-gradient(145deg,#122b4d,#09162d);border:1px solid #f3c65e2b}
+.dashboard:not(.lux-admin-dashboard)>.dash-grid>.dash-card:first-child{background:linear-gradient(145deg,#17365e,#0a1933)}
+.dashboard:not(.lux-admin-dashboard) .quick-links a{padding:18px 0;border-bottom:1px solid #f3c65e22}
+.dashboard:not(.lux-admin-dashboard) .quick-links a span{color:#f3c65e}
+.dashboard:not(.lux-admin-dashboard)>section.dash-card{margin:16px 0;padding:26px}
+@media(max-width:520px){.dashboard:not(.lux-admin-dashboard)>.dash-head{padding:22px 18px;align-items:flex-start}.dashboard:not(.lux-admin-dashboard)>.stats-grid{grid-template-columns:1fr;border-radius:13px;overflow:hidden}.dashboard:not(.lux-admin-dashboard)>.stats-grid>.stat-card{border-right:0;border-bottom:1px solid #f3c65e2a;min-height:105px}.dashboard:not(.lux-admin-dashboard)>.stats-grid>.stat-card:last-child{border-bottom:0}.dashboard:not(.lux-admin-dashboard)>section.dash-card{padding:19px}}
