@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getMember } from "@/lib/session";
 import { getSupabase } from "@/lib/supabase";
 
-const methods = new Set(["jazzcash", "easypaisa", "bank"]);
+const methods = new Set(["jazzcash"]);
 
 export async function POST(request: Request) {
   const member = await getMember();
