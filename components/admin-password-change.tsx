@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+export function AdminPasswordChange(){
+ const [currentPassword,setCurrent]=useState(""),[newPassword,setNext]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");try{const r=await fetch("/api/admin/password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({currentPassword,newPassword})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Password update failed");setCurrent("");setNext("");setMessage("Password updated. Other admin sessions were signed out.");}catch(e){setMessage(e instanceof Error?e.message:"Password update failed");}finally{setBusy(false);}}
+ return <section className="dash-card"><div className="eyebrow">ACCOUNT SECURITY</div><h2>Change admin password</h2><form className="form admin-password-form" onSubmit={submit}><label>Current password<input type="password" required autoComplete="current-password" value={currentPassword} onChange={e=>setCurrent(e.target.value)}/></label><label>New password (minimum 14 characters)<input type="password" required minLength={14} autoComplete="new-password" value={newPassword} onChange={e=>setNext(e.target.value)}/></label><button className="button primary" disabled={busy}>{busy?"Updating…":"Update password"}</button>{message&&<p className="small-note">{message}</p>}</form></section>;
+}
